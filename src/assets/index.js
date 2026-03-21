@@ -32,6 +32,9 @@ import jobit from "./WorldWise.png";
 import tripguide from "./NeoBot.png";
 import Avanish from "./Avanish-DP.jpg"
 import krishimitram from "./krishimitram.png";
+import ChandrabhanPhoto from "./Chandrabhan (1).png";
+import AshishPhoto from "./Ashish Prossima.png";
+import AnuragPhoto from "./Bhaiya.png";
 export {
   Develevate,
   NeoParticle,
@@ -65,5 +68,8 @@ export {
   jobit,
   tripguide,
   Avanish,
-  krishimitram
+  krishimitram,
+  ChandrabhanPhoto,
+  AshishPhoto,
+  AnuragPhoto
 };

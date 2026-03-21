@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 export const socialLinks = [
   {
@@ -20,31 +21,40 @@ export const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0f0f20] text-white py-6 px-4 relative z-10">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-gray-400 text-center md:text-left">
-          © {new Date().getFullYear()} Avanish Upadhyay. All rights reserved.
+    <motion.footer
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
+      className="bg-primary py-8 px-4 border-t border-white/5"
+    >
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <p className="text-secondary text-sm">
+          &copy; {new Date().getFullYear()} Avanish Upadhyay. All rights reserved.
         </p>
 
-        <div className="flex gap-5 pointer-events-auto z-10">
+        <div className="flex gap-6">
           {socialLinks.map((link) => (
-            <a
+            <motion.a
               key={link.name}
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.name}
+              whileHover={{ y: -2, scale: 1.15 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-block"
             >
               <img
                 src={link.icon}
                 alt={link.name}
-                className="w-6 h-6 hover:scale-110 transition-transform"
+                className="w-6 h-6 opacity-70 hover:opacity-100 transition-opacity duration-200"
               />
-            </a>
+            </motion.a>
           ))}
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 

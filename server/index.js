@@ -20,7 +20,8 @@ app.use(
       const allowedOrigins = [
         "http://localhost:5173",
         "https://avanishportfolio.vercel.app",
-        "https://avanish-portfolio-ten.vercel.app"
+        "https://avanish-portfolio-ten.vercel.app",
+        "https://avanishupadhyay.me"
       ];
 
       if (allowedOrigins.includes(origin)) {

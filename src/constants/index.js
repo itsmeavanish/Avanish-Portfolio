@@ -26,7 +26,10 @@ import {
   Develevate,
   CampusSync,
   NeoParticle,
-  krishimitram
+  krishimitram,
+  ChandrabhanPhoto,
+  AshishPhoto,
+  AnuragPhoto
 } from "../assets";
 
 export const navLinks = [
@@ -134,6 +137,9 @@ const experiences = [
   company_name: "Winkget Express",
   icon: "",   // your icon import
   iconBg: "#1F2937",
+  titleColor: "#c4b5fd",
+  companyColor: "#22c55e",
+  dateColor: "#86efac",
   date: "Jan 2025 - March 2025",
   points: [
     "Developed the company's product and service-based application and website, contributing to both frontend and backend functionalities.",
@@ -149,6 +155,9 @@ const experiences = [
     company_name: "arcai.engineer",
     icon: arcAI,
     iconBg: "#383E56",
+    titleColor: "#93c5fd",
+    companyColor: "#38bdf8",
+    dateColor: "#7dd3fc",
     date: "May 2025 - July 2025",
     points: [
       "Developing and maintaining web applications using MERN and other related technologies. Designed and developed backend and frontend architecture for the ArcAI Engineers website, ensuring robust functionality and seamless performance..",
@@ -162,6 +171,9 @@ const experiences = [
     company_name: "GDG MMMUT Website",
     icon: Google,
     iconBg: "#E6DEDD",
+    titleColor: "#fcd34d",
+    companyColor: "#4285F4",
+    dateColor: "#34a853",
     date: "Dec 2024 - April 2024",
     points: [
       "Crafted a visually striking and highly functional frontend for the GDG website using modern web technologies.",
@@ -175,6 +187,9 @@ const experiences = [
     company_name: "Hackathon",
     icon: SIH,
     iconBg: "#383E56",
+    titleColor: "#fdba74",
+    companyColor: "#f97316",
+    dateColor: "#fb923c",
     date: "Sep 2024 - October 2024",
     points: [
       " Led a 6-member team in Smart India Hackathon (SIH), achieving college-level qualification and securing a Top 10 ranking.",
@@ -192,26 +207,26 @@ const testimonials = [
     testimonial:
 
       "After Avanish optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Anurag Upadhyay",
+    name: "Chandrabhan Chauhan",
     designation: "CEO",
-    company: "ArcAI",
-    image: "https://media.licdn.com/dms/image/v2/D5603AQEsPBbpA7SL9Q/profile-displayphoto-shrink_400_400/B56ZcvbDdfHUAo-/0/1748847314153?e=1755129600&v=beta&t=v4bbPGOgKMjUAV6Bvsbsl66SEYzxsh41qtqqaOdLzIc",
+    company: "Winkget Express pvt ltd",
+    image: ChandrabhanPhoto,
   },
   {
     testimonial:
       "I thought it was impossible to make a website as beautiful as our product, but Avanish proved me wrong.",
-    name: "Akash Gupta",
-    designation: "Contributor",
-    company: "",
-    image: "https://media.licdn.com/dms/image/v2/D5603AQGXamT4dxSWmw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1720752164891?e=1755129600&v=beta&t=Gay9ejKGAtOcDRgUZ31Q8Xq-bpLdOas9wYCKY0mjt2o",
+    name: "Ashish Pratap Singh",
+    designation: "Founder",
+    company: "Prossima Technologies",
+    image: AshishPhoto,
   },
   {
     testimonial:
       "I've never met a web developer who truly cares about their clients' success like Avanish does.",
-    name: "Akhil Shukla",
-    designation: "Contributor",
-    company: "",
-    image: "https://media.licdn.com/dms/image/v2/D4D03AQFul3bED94QbQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1707844334512?e=1755129600&v=beta&t=vjyyxLYym0qTceY970jJpbKf-ICwbJItABho8JAdoIk",
+    name: "Anurag Upadhyay",
+    designation: "CEO",
+    company: "arcAI.engineers",
+    image: AnuragPhoto,
   },
 ];
 

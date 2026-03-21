@@ -229,3 +229,96 @@
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
+
+/* Page entrance fade */
+@keyframes pageEntrance {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#root {
+  animation: pageEntrance 0.4s ease-out;
+}
+
+/* Smooth selection color */
+::selection {
+  background: rgba(145, 94, 255, 0.3);
+  color: white;
+}
+
+/* Scrollbar styling (webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(145, 94, 255, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(145, 94, 255, 0.6);
+}
+
+/* Premium glow pulse for project cards */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(145, 94, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(145, 94, 255, 0.15);
+  }
+}
+
+.glow-pulse:hover {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Gradient border animation */
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(145, 94, 255, 0.1);
+  }
+  50% {
+    border-color: rgba(145, 94, 255, 0.4);
+  }
+}
+
+/* Smooth perspective for 3D card tilt */
+.perspective-card {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+/* Text gradient shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #fff 0%,
+    #915EFF 25%,
+    #fff 50%,
+    #915EFF 75%,
+    #fff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
