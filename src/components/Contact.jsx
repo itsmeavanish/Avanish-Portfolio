@@ -1,50 +1,87 @@
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
-import { FaGithub, FaInstagram, FaLinkedin, FaRegClock } from "react-icons/fa";
-import { HiOutlineSparkles, HiOutlineMail } from "react-icons/hi";
+import { slideIn, fadeIn } from "../utils/motion";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { HiOutlineMail, HiArrowRight } from "react-icons/hi";
+
+/* ───────────────────────────────────────────────
+   Premium split-screen Contact section
+   Left:  Bold CTA + gradient text + socials
+   Right: Glassmorphic form with floating labels
+   ─────────────────────────────────────────────── */
+
+// ─── Floating label input component ───
+const FloatingInput = ({ label, type = "text", name, value, onChange, isTextarea = false }) => {
+  const Tag = isTextarea ? "textarea" : "input";
+  const hasValue = value && value.length > 0;
+
+  return (
+    <div className="relative group">
+      <Tag
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        rows={isTextarea ? 5 : undefined}
+        placeholder=" "
+        className={`peer w-full bg-transparent border-b-2 border-white/10 focus:border-[#915EFF] outline-none text-white text-[15px] pt-6 pb-3 px-0 transition-all duration-300 placeholder-transparent ${
+          isTextarea ? "resize-none min-h-[140px]" : ""
+        }`}
+      />
+      <label
+        className={`absolute left-0 text-[14px] transition-all duration-300 pointer-events-none ${
+          hasValue
+            ? "top-0 text-[11px] text-[#915EFF] font-semibold tracking-wider uppercase"
+            : "top-6 text-white/40 peer-focus:top-0 peer-focus:text-[11px] peer-focus:text-[#915EFF] peer-focus:font-semibold peer-focus:tracking-wider peer-focus:uppercase"
+        }`}
+      >
+        {label}
+      </label>
+      {/* Animated underline */}
+      <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-[#915EFF] to-[#6366f1] peer-focus:w-full transition-all duration-500" />
+    </div>
+  );
+};
+
+// ─── Social link button ───
+const SocialButton = ({ href, icon: Icon, label, delay }) => (
+  <motion.a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={label}
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay, duration: 0.5 }}
+    whileHover={{ y: -4, scale: 1.05 }}
+    whileTap={{ scale: 0.95 }}
+    className="w-14 h-14 rounded-2xl border border-white/[0.06] bg-white/[0.02] flex items-center justify-center text-white/40 hover:text-[#915EFF] hover:border-[#915EFF]/30 hover:bg-[#915EFF]/[0.06] hover:shadow-[0_8px_30px_-8px_rgba(145,94,255,0.25)] transition-all duration-400"
+  >
+    <Icon className="text-[20px]" />
+  </motion.a>
+);
 
 const Contact = () => {
   const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
-  const API_BASE = "https://avanishportfolio.vercel.app";
-  const socialLinks = [
-    {
-      name: "GitHub",
-      href: "https://github.com/itsmeavanish",
-      icon: FaGithub,
-    },
-    {
-      name: "LinkedIn",
-      href: "https://www.linkedin.com/in/avanish633/",
-      icon: FaLinkedin,
-    },
-    {
-      name: "Instagram",
-      href: "https://www.instagram.com/theycallmeavanish/?hl=en",
-      icon: FaInstagram,
-    },
-  ];
+  const [showFallbackModal, setShowFallbackModal] = useState(false);
+  const [sendSuccess, setSendSuccess] = useState(false);
 
-  const isValidEmail = (value) => /.+@.+\..+/.test(value);
+  // EmailJS config
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+  const isValidEmail = (val) => /.+@.+\..+/.test(val);
 
   const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
@@ -59,180 +96,311 @@ const Contact = () => {
     }
     setLoading(true);
 
-    try {
-      const response = await fetch(`${API_BASE}/send-email`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (response.ok) {
-        alert("Message sent successfully!");
+    if (serviceId && templateId && publicKey) {
+      try {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: form.name,
+            to_name: "Avanish",
+            from_email: form.email,
+            to_email: "avanishupadhyay633@gmail.com",
+            message: form.message,
+          },
+          publicKey
+        );
+        setSendSuccess(true);
         setForm({ name: "", email: "", message: "" });
-      } else {
-        alert("Failed to send message. Try again later.");
+        setTimeout(() => setSendSuccess(false), 4000);
+      } catch (error) {
+        console.error("EmailJS failed:", error);
+        setShowFallbackModal(true);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error(error);
-      alert("Something went wrong. Please try again.");
-    } finally {
+    } else {
       setLoading(false);
+      setShowFallbackModal(true);
     }
   };
 
+  const mailtoLink = `mailto:avanishupadhyay633@gmail.com?subject=${encodeURIComponent(
+    `Contact from ${form.name}`
+  )}&body=${encodeURIComponent(
+    `Hi Avanish,\n\nMy name is ${form.name}.\n\n${form.message}\n\nReply to: ${form.email}`
+  )}`;
+
   return (
-    <div
-      className={`mt-12 grid xl:grid-cols-[1.15fr_0.85fr] grid-cols-1 gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.15, 0.7)}
-        className="relative overflow-hidden bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.18),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(251,146,60,0.14),transparent_45%),#100d25] p-8 rounded-2xl border border-white/10 hover:border-cyan-300/30 transition-colors duration-500"
-      >
-        <div className="pointer-events-none absolute -top-10 -left-10 h-36 w-36 rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-8 -right-12 h-44 w-44 rounded-full bg-orange-500/10 blur-3xl" />
+    <div className="relative overflow-hidden py-12 sm:py-20">
+      {/* ─── Background decorative elements ─── */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Large gradient orb */}
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-[#915EFF]/[0.04] blur-[120px]" />
+        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[#6366f1]/[0.03] blur-[100px]" />
+        {/* Dot grid */}
+        <div className="absolute inset-0 dot-grid opacity-40" />
+      </div>
 
-        <div className="relative">
-          <p className={styles.sectionSubText}>Get in touch</p>
-          <h3 className={styles.sectionHeadText}>Contact.</h3>
-          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-300">
-            Let us build something meaningful together. Share your idea,
-            timeline, and goal, and I will get back with a clear execution plan.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-500/10 px-4 py-1.5 text-[12px] font-semibold tracking-wide text-cyan-200">
-              <HiOutlineSparkles className="text-[14px]" />
-              Fast response
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-300/25 bg-orange-500/10 px-4 py-1.5 text-[12px] font-semibold tracking-wide text-orange-200">
-              <FaRegClock className="text-[13px]" />
-              Open to freelance and internships
-            </span>
-          </div>
-        </div>
-
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-8 flex flex-col gap-6"
-        >
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">Your Name</span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your name?"
-              className="bg-primary/80 py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border border-white/10 focus:border-cyan-400 focus:shadow-[0_0_0_3px_rgba(34,211,238,0.16)] transition-all duration-200"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">Your Email</span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Email address"
-              className="bg-primary/80 py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border border-white/10 focus:border-cyan-400 focus:shadow-[0_0_0_3px_rgba(34,211,238,0.16)] transition-all duration-200"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-2">Your Message</span>
-            <textarea
-              rows={7}
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="What do you want to say?"
-              className="bg-primary/80 py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border border-white/10 focus:border-cyan-400 focus:shadow-[0_0_0_3px_rgba(34,211,238,0.16)] transition-all duration-200 resize-none"
-            />
-          </label>
-
-          <motion.button
-            type="submit"
-            whileHover={{
-              y: -2,
-              boxShadow: "0 10px 28px rgba(14,165,233,0.35)",
-            }}
-            whileTap={{ scale: 0.97 }}
-            className="bg-gradient-to-r from-cyan-500 to-blue-500 py-3 px-10 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-cyan-900/40 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-            disabled={loading}
+      {/* ─── Fallback Modal ─── */}
+      <AnimatePresence>
+        {showFallbackModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
           >
-            {loading ? "Sending..." : "Send Message"}
-          </motion.button>
-        </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.15, 0.7)}
-        className="xl:h-auto bg-[linear-gradient(170deg,rgba(17,24,39,0.96)_0%,rgba(10,14,28,0.98)_100%)] rounded-2xl p-8 flex flex-col justify-between border border-white/10 hover:border-cyan-300/25 transition-colors duration-500"
-      >
-        <div>
-          <h4 className="text-white text-[30px] font-black tracking-tight mb-3">
-            Let&apos;s Build Your Next Big Thing
-          </h4>
-          <p className="text-slate-300 text-[16px] leading-7 mb-7">
-            From sleek frontend to reliable backend, I create experiences that
-            feel premium and perform fast.
-          </p>
-
-          <div className="rounded-xl border border-cyan-300/20 bg-cyan-500/10 p-4">
-            <p className="text-[12px] uppercase tracking-[0.16em] text-cyan-200/90 mb-2">
-              Primary Email
-            </p>
-            <a
-              href="mailto:avanishupadhyay633@gmail.com"
-              className="inline-flex items-center gap-2 text-[17px] text-cyan-100 font-semibold hover:text-white transition-colors duration-200"
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: "spring", damping: 25 }}
+              className="relative max-w-md w-full rounded-3xl overflow-hidden"
             >
-              <HiOutlineMail className="text-[20px]" />
+              {/* Gradient header bar */}
+              <div className="h-1.5 bg-gradient-to-r from-[#915EFF] via-[#6366f1] to-[#06b6d4]" />
+
+              <div className="bg-[#0d0a1f]/95 backdrop-blur-xl border border-white/[0.06] p-8 text-center">
+                <div className="w-16 h-16 mx-auto rounded-2xl bg-[#915EFF]/10 border border-[#915EFF]/20 flex items-center justify-center text-3xl mb-5">
+                  📬
+                </div>
+                <h3 className="text-white text-[22px] font-bold tracking-tight">
+                  Setup EmailJS
+                </h3>
+                <p className="text-[#8892b0] text-[14px] leading-relaxed mt-3">
+                  Configure your inbox delivery by adding these keys to your{" "}
+                  <code className="text-[#915EFF] bg-[#915EFF]/10 px-1.5 py-0.5 rounded text-[12px]">.env</code> file:
+                </p>
+
+                <div className="mt-5 bg-[#050816] rounded-xl border border-white/[0.04] p-4 text-left font-mono text-[12px] text-[#8892b0] space-y-1.5 select-all">
+                  <div>
+                    <span className="text-[#915EFF]">VITE_EMAILJS_SERVICE_ID</span>=...
+                  </div>
+                  <div>
+                    <span className="text-[#915EFF]">VITE_EMAILJS_TEMPLATE_ID</span>=...
+                  </div>
+                  <div>
+                    <span className="text-[#915EFF]">VITE_EMAILJS_PUBLIC_KEY</span>=...
+                  </div>
+                </div>
+
+                <p className="text-[#8892b0] text-[13px] leading-relaxed mt-5 mb-6">
+                  Meanwhile, your message is pre-filled — send it instantly via your email client!
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={mailtoLink}
+                    onClick={() => {
+                      setShowFallbackModal(false);
+                      setForm({ name: "", email: "", message: "" });
+                    }}
+                    className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#915EFF] to-[#6366f1] hover:from-[#7c4ddb] hover:to-[#5b52e0] text-white font-bold text-[13px] transition-all duration-300 text-center shadow-lg shadow-[#915EFF]/20"
+                  >
+                    Send via Email
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowFallbackModal(false)}
+                    className="flex-1 py-3.5 px-6 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-white/70 hover:text-white font-bold text-[13px] transition-all duration-300"
+                  >
+                    Go Back
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ─── Main Content Grid ─── */}
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {/* ─── Left Pane: CTA + Info ─── */}
+        <motion.div
+          variants={slideIn("left", "tween", 0.1, 0.7)}
+          className="relative"
+        >
+          {/* Pulsing background orb */}
+          <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-[#915EFF]/[0.06] blur-[80px] animate-pulse" />
+
+          <div className="relative">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="text-[13px] font-mono font-bold tracking-[0.2em] uppercase text-[#915EFF]/60 mb-4"
+            >
+              Get in touch
+            </motion.p>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-[42px] sm:text-[56px] lg:text-[64px] font-black leading-[1.05] tracking-tight"
+            >
+              <span className="text-white">Let's work</span>
+              <br />
+              <span className="bg-gradient-to-r from-[#915EFF] via-[#6366f1] to-[#06b6d4] bg-clip-text text-transparent">
+                together.
+              </span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="mt-6 text-[#8892b0] text-[16px] leading-[1.8] max-w-md"
+            >
+              From sleek frontend to reliable backend — I create experiences that
+              feel premium and perform fast.
+            </motion.p>
+
+            {/* Email link */}
+            <motion.a
+              href="mailto:avanishupadhyay633@gmail.com"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              whileHover={{ x: 4 }}
+              className="mt-8 inline-flex items-center gap-3 text-[18px] sm:text-[20px] font-semibold text-white hover:text-[#915EFF] transition-colors duration-300 group"
+            >
+              <span className="w-10 h-10 rounded-xl bg-[#915EFF]/10 border border-[#915EFF]/20 flex items-center justify-center group-hover:bg-[#915EFF]/20 transition-all duration-300">
+                <HiOutlineMail className="text-[#915EFF] text-[18px]" />
+              </span>
               avanishupadhyay633@gmail.com
-            </a>
-          </div>
+            </motion.a>
 
-          <div className="mt-7 grid sm:grid-cols-2 grid-cols-1 gap-3">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="text-[12px] uppercase tracking-[0.14em] text-slate-400">
-                Availability
-              </p>
-              <p className="mt-2 text-[15px] font-semibold text-white">
-                Open for projects
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="text-[12px] uppercase tracking-[0.14em] text-slate-400">
-                Response Time
-              </p>
-              <p className="mt-2 text-[15px] font-semibold text-white">
-                Usually within 24 hours
-              </p>
-            </div>
-          </div>
-        </div>
+            {/* Status badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/[0.05] px-4 py-2 text-[12px] font-semibold text-green-400">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                Available for projects
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.02] px-4 py-2 text-[12px] font-semibold text-white/50">
+                ⚡ Usually responds within 24h
+              </span>
+            </motion.div>
 
-        <div className="mt-8">
-          <p className="text-[12px] uppercase tracking-[0.16em] text-slate-400 mb-4">
-            Social Presence
-          </p>
-          <div className="grid sm:grid-cols-3 grid-cols-3 gap-3">
-            {socialLinks.map(({ name, href, icon: Icon }) => (
-              <motion.a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.97 }}
-                className="h-14 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white hover:border-cyan-300/45 hover:bg-cyan-500/10 transition-colors duration-200"
-              >
-                <Icon className="text-[20px]" />
-              </motion.a>
-            ))}
+            {/* Social links */}
+            <div className="mt-10 flex gap-3">
+              <SocialButton
+                href="https://github.com/itsmeavanish"
+                icon={FaGithub}
+                label="GitHub"
+                delay={0.5}
+              />
+              <SocialButton
+                href="https://www.linkedin.com/in/avanish633/"
+                icon={FaLinkedin}
+                label="LinkedIn"
+                delay={0.6}
+              />
+              <SocialButton
+                href="https://www.instagram.com/theycallmeavanish/?hl=en"
+                icon={FaInstagram}
+                label="Instagram"
+                delay={0.7}
+              />
+            </div>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
+
+        {/* ─── Right Pane: Form ─── */}
+        <motion.div
+          variants={slideIn("right", "tween", 0.15, 0.7)}
+          className="relative"
+        >
+          <div className="relative rounded-3xl overflow-hidden">
+            {/* Top gradient accent */}
+            <div className="h-[2px] bg-gradient-to-r from-transparent via-[#915EFF]/40 to-transparent" />
+
+            <div className="bg-[#0d0a1f]/80 backdrop-blur-xl border border-white/[0.05] rounded-b-3xl p-8 sm:p-10">
+              {/* Success message */}
+              <AnimatePresence>
+                {sendSuccess && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="mb-6 p-4 rounded-xl border border-green-500/20 bg-green-500/[0.05] text-green-400 text-[14px] font-semibold text-center"
+                  >
+                    ✅ Message sent successfully! I'll get back to you soon.
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <h3 className="text-white text-[24px] font-bold tracking-tight mb-2">
+                Send a message
+              </h3>
+              <p className="text-[#8892b0] text-[14px] mb-10">
+                Share your idea, timeline, and goal — I'll reply with a clear plan.
+              </p>
+
+              <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-8">
+                <FloatingInput
+                  label="Your Name"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                />
+                <FloatingInput
+                  label="Email Address"
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                />
+                <FloatingInput
+                  label="Your Message"
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  isTextarea
+                />
+
+                <motion.button
+                  type="submit"
+                  disabled={loading}
+                  whileHover={{
+                    y: -3,
+                    boxShadow: "0 16px 40px -8px rgba(145,94,255,0.4)",
+                  }}
+                  whileTap={{ scale: 0.97 }}
+                  className="relative group/btn w-full sm:w-auto sm:self-start px-10 py-4 rounded-xl bg-gradient-to-r from-[#915EFF] to-[#6366f1] text-white font-bold text-[14px] tracking-wide transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
+                >
+                  <span className="relative z-10 flex items-center gap-2 justify-center">
+                    {loading ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <HiArrowRight className="text-[16px] transition-transform duration-300 group-hover/btn:translate-x-1" />
+                      </>
+                    )}
+                  </span>
+                  {/* Shine sweep */}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-200%] group-hover/btn:translate-x-[200%] transition-transform duration-700" />
+                </motion.button>
+              </form>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </div>
   );
 };

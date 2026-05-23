@@ -19,6 +19,15 @@ import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
+import nextjs from "./tech/nextjs.png";
+import python from "./tech/python.png";
+import java from "./tech/java.png";
+import postgresql from "./tech/postgresql.png";
+import aws from "./tech/aws.png";
+import redis from "./tech/redis.png";
+import kafka from "./tech/kafka.png";
+import n8n from "./tech/n8n.png";
+import langchain from "./tech/langchain.png";
 
 import meta from "./company/meta.png";
 import Google from "./company/Google.jpeg";
@@ -60,6 +69,15 @@ export {
   tailwind,
   typescript,
   threejs,
+  nextjs,
+  python,
+  java,
+  postgresql,
+  aws,
+  redis,
+  kafka,
+  n8n,
+  langchain,
   meta,
   Google,
   arcAI,

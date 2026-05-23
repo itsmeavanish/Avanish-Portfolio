@@ -45,7 +45,7 @@ const FloatingOrbs = () => {
 const App = () => {
   return (
     <BrowserRouter>
-      <div className='relative z-0 bg-primary min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white overflow-hidden' id="home">
+      <div className='relative z-0 bg-primary min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white overflow-hidden'>
         <FloatingOrbs />
         <div className="relative z-10">
           <Navbar />

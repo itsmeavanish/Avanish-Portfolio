@@ -44,17 +44,20 @@ const HeroHeading = () => (
         {word}
       </motion.span>
     ))}
-    <motion.span variants={wordRevealChild} className="inline-block text-[#915EFF]">
+    <motion.span variants={wordRevealChild} className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400 font-extrabold">
       Avanish
     </motion.span>
   </motion.h1>
 );
 
 const Hero = () => {
-  const neoColor = "#915EFF";
+  const neoColor = "#6366f1"; // Modern Indigo accent
 
   return (
-    <section className="relative w-full min-h-screen mx-auto overflow-hidden bg-primary pt-28 pb-16 md:pt-32 md:pb-20">
+    <section id="home" className="relative w-full min-h-screen mx-auto overflow-hidden bg-primary pt-28 pb-16 md:pt-32 md:pb-20 dot-grid">
+      {/* Background Radial Glow */}
+      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,rgba(99,102,241,0.06),transparent_60%)]" />
+
       <div
         className={`${styles.paddingX} relative z-10 max-w-7xl mx-auto min-h-[calc(100vh-8rem)] flex flex-col md:flex-row items-center md:items-start justify-center md:justify-between gap-10 md:gap-14`}
       >
@@ -70,8 +73,8 @@ const Hero = () => {
             variants={heroChild}
             className="flex flex-col justify-center items-center mt-5"
           >
-            <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
-            <div className="w-1 sm:h-80 h-40 violet-gradient" />
+            <div className="w-4 h-4 rounded-full bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.5)]" />
+            <div className="w-1 sm:h-80 h-40 bg-gradient-to-b from-indigo-500 via-purple-500/40 to-transparent" />
           </motion.div>
 
           <div>
@@ -81,7 +84,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-              className={`${styles.heroSubText} mt-2 text-white-100 max-w-lg`}
+              className={`${styles.heroSubText} mt-4 text-slate-300 max-w-lg leading-relaxed`}
             >
               I develop 3D visuals, user <br className="sm:block hidden" />
               interfaces and web applications.
@@ -98,21 +101,21 @@ const Hero = () => {
                 href="https://www.linkedin.com/in/avanish633/"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -3, boxShadow: "0 10px 30px rgba(10,102,194,0.3)" }}
+                whileHover={{ y: -3, boxShadow: "0 10px 25px rgba(99,102,241,0.25)", borderColor: "rgba(99,102,241,0.4)" }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0A66C2] text-white transition-all duration-200 shadow-lg"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-white transition-all duration-300 shadow-md font-medium"
               >
-                <FaLinkedin className="w-5 h-5" /> LinkedIn
+                <FaLinkedin className="w-5 h-5 text-indigo-400" /> LinkedIn
               </motion.a>
               <motion.a
                 href="https://github.com/itsmeavanish"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -3, borderColor: "rgba(145,94,255,0.5)" }}
+                whileHover={{ y: -3, borderColor: "rgba(255,255,255,0.25)", bg: "rgba(255,255,255,0.08)" }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2 px-6 py-3 rounded-lg bg-tertiary border border-white/10 text-white transition-all duration-200"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-slate-300 transition-all duration-300 hover:text-white"
               >
-                <FaGithub className="w-5 h-5" /> GitHub
+                <FaGithub className="w-5 h-5 text-slate-400" /> GitHub
               </motion.a>
             </motion.div>
           </div>

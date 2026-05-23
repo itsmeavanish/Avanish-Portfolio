@@ -23,6 +23,15 @@ import {
   jobit,
   tripguide,
   threejs,
+  nextjs,
+  python,
+  java,
+  postgresql,
+  aws,
+  redis,
+  kafka,
+  n8n,
+  langchain,
   Develevate,
   CampusSync,
   NeoParticle,
@@ -34,8 +43,8 @@ import {
 
 export const navLinks = [
   {
-    id:"home",
-    title:"Home"
+    id: "home",
+    title: "Home"
   },
   {
     id: "about",
@@ -53,65 +62,87 @@ export const navLinks = [
     id: "contact",
     title: "Contact",
   },
-  
 ];
 
 const services = [
   {
-    title: "Full-Stack & App Developer",
+    title: "AI & Automation Engineer",
     icon: web,
   },
   {
-   title: "Neural Systems Designer",
+    title: "Full-Stack Web Developer",
     icon: backend,
   },
   {
-    
-     title: "Cloud & DevOps Enthusiast",
+    title: "Cloud & DevOps Engineer",
     icon: mobile,
   },
   {
-    title: "Data-Inspired Technologist",
+    title: "Data Science & Analytics Minor",
     icon: creator,
   },
 ];
 
 const technologies = [
   {
-    name: "HTML 5",
-    icon: html,
-  },
-  {
-    name: "CSS 3",
-    icon: css,
-  },
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
     name: "React JS",
     icon: reactjs,
   },
   {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
+    name: "Next.js",
+    icon: nextjs,
   },
   {
     name: "Node JS",
     icon: nodejs,
   },
   {
+    name: "TypeScript",
+    icon: typescript,
+  },
+  {
+    name: "JavaScript",
+    icon: javascript,
+  },
+  {
+    name: "Python",
+    icon: python,
+  },
+  {
+    name: "Java",
+    icon: java,
+  },
+  {
+    name: "PostgreSQL",
+    icon: postgresql,
+  },
+  {
     name: "MongoDB",
     icon: mongodb,
+  },
+  {
+    name: "Docker",
+    icon: docker,
+  },
+  {
+    name: "AWS",
+    icon: aws,
+  },
+  {
+    name: "Apache Kafka",
+    icon: kafka,
+  },
+  {
+    name: "Redis",
+    icon: redis,
+  },
+  {
+    name: "n8n",
+    icon: n8n,
+  },
+  {
+    name: "LangChain",
+    icon: langchain,
   },
   {
     name: "Three JS",
@@ -121,91 +152,94 @@ const technologies = [
     name: "git",
     icon: git,
   },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
 ];
 
 const experiences = [
   {
-  title: "Software Developer Intern",
-  company_name: "Winkget Express",
-  icon: "",   // your icon import
-  iconBg: "#1F2937",
-  titleColor: "#c4b5fd",
-  companyColor: "#22c55e",
-  dateColor: "#86efac",
-  date: "Jan 2025 - March 2025",
-  points: [
-    "Developed the company's product and service-based application and website, contributing to both frontend and backend functionalities.",
-    "Collaborated with a 10-member team, including 3 senior developers, ensuring smooth feature development and efficient task coordination.",
-    "Gained strong exposure to real-world engineering workflows, enhancing communication, teamwork, and leadership skills.",
-    "Actively participated in planning, code reviews, debugging, and deployment activities to ship high-quality releases.",
-    "Strengthened problem-solving skills by working closely with senior engineers and aligning development with business needs."
-  ],
-},
-
+    title: "AI Engineer Intern",
+    company_name: "Prossima Technologies",
+    icon: "", // Fallback representation
+    iconBg: "#1e1e2f",
+    titleColor: "#c4b5fd",
+    companyColor: "#818cf8",
+    dateColor: "#a78bfa",
+    date: "Jan 2026 - Mar 2026",
+    points: [
+      "Developed a real-time event-driven AI orchestration workflow using Kafka and Node.js, managing 1,000+ daily execution events.",
+      "Reduced page load times and API latency by over 80% on core AI prediction endpoints by implementing a Redis caching layer.",
+      "Designed and deployed LLM automation pipelines using n8n that eliminated 60% of manual operations and reduced release cycles by 75%.",
+      "Established a secure WebSocket-based mobile companion app to trigger hotfixes and code deployments directly from a phone, saving 30+ minutes per incident.",
+      "Integrated specialized AI code assistants with the VS Code Extension API to automate file edits, code writes, and remote deployment commands.",
+      "Configured ngrok and custom WebSocket channels to enable secure, zero-setup remote access over any network without requiring a VPN or static IP."
+    ],
+  },
   {
-    title: "MERN Stack Developer",
-    company_name: "arcai.engineer",
+    title: "Web Developer Intern",
+    company_name: "arcAI.engineer",
     icon: arcAI,
-    iconBg: "#383E56",
+    iconBg: "#0f172a",
     titleColor: "#93c5fd",
     companyColor: "#38bdf8",
     dateColor: "#7dd3fc",
     date: "May 2025 - July 2025",
     points: [
-      "Developing and maintaining web applications using MERN and other related technologies. Designed and developed backend and frontend architecture for the ArcAI Engineers website, ensuring robust functionality and seamless performance..",
-      "Integrated captivating 3D particle animations, enhancing visual appeal and significantly improving user engagement",
-      " Focused on creating a responsive and intuitive user interface, delivering a memorable and interactive experience for visitors.",
-      " Utilized modern web technologies to successfully merge innovative design elements with a reliable and scalable infrastructure.",
+      "Delivered robust production systems and full-stack web applications, ensuring high availability and seamless user experiences.",
+      "Designed and developed backend and frontend architecture for the main website, integrating immersive 3D particle canvas animations that boosted user retention.",
+      "Built responsive and intuitive layout grids using React and Tailwind CSS, aligning the design system with modern aesthetic guidelines.",
+      "Optimized codebase for speed and scalability, utilizing modern web standards and reliable infrastructure architectures."
     ],
   },
   {
-    title: "MERN Stack Developer",
+    title: "Lead Developer",
     company_name: "GDG MMMUT Website",
     icon: Google,
-    iconBg: "#E6DEDD",
+    iconBg: "#1f2937",
     titleColor: "#fcd34d",
     companyColor: "#4285F4",
     dateColor: "#34a853",
-    date: "Dec 2024 - April 2024",
+    date: "Dec 2024 - April 2025",
     points: [
-      "Crafted a visually striking and highly functional frontend for the GDG website using modern web technologies.",
-      " Delivered an extraordinary user interface that significantly enhanced user experience and engagement.",
-      " Achieved a notable increase in user attention and retention through innovative and user-friendly design elements.",
-      "Focused on blending creativity with performance to create a responsive, dynamic, and appealing web platform.",
+      "Led the design and development of the official GDG platform from the ground up, contributing over 5,000 lines of high-quality code.",
+      "Assembled, scaled, and managed a team of 10+ student developers, guiding them through standard engineering git workflows and reviews.",
+      "Delivered a dynamic, user-friendly frontend that shipped with 15% fewer defects than the baseline, significantly increasing student engagement.",
+      "Integrated interactive visual assets and optimized site load speed to ensure smooth navigation across all devices."
     ],
   },
   {
-    title: " Smart India Hackathon (SIH)",
-    company_name: "Hackathon",
+    title: "Software Developer Intern",
+    company_name: "Winkget Express",
+    icon: "",
+    iconBg: "#1F2937",
+    titleColor: "#c4b5fd",
+    companyColor: "#22c55e",
+    dateColor: "#86efac",
+    date: "Jan 2025 - March 2025",
+    points: [
+      "Contributed to frontend and backend development of Winkget's core product delivery and service platforms.",
+      "Collaborated with senior engineers to implement new API endpoints and debug complex database issues.",
+      "Strengthened problem-solving capabilities by participating in regular sprints, code reviews, and deployment pipelines."
+    ],
+  },
+  {
+    title: "Team Lead & Full-Stack Developer",
+    company_name: "Smart India Hackathon (SIH)",
     icon: SIH,
-    iconBg: "#383E56",
+    iconBg: "#1a0f2e",
     titleColor: "#fdba74",
     companyColor: "#f97316",
     dateColor: "#fb923c",
     date: "Sep 2024 - October 2024",
     points: [
-      " Led a 6-member team in Smart India Hackathon (SIH), achieving college-level qualification and securing a Top 10 ranking.",
-      "Enhanced app performance, reducing algorithm response time by 35%..",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Led a 6-member cross-functional team in the national hackathon, securing college-level qualification and achieving a Top 10 national ranking.",
+      "Designed the core routing and pathfinding algorithms, reducing application response time by 35% under heavy simulations.",
+      "Ensured cross-browser compatibility and optimized responsive UI views for seamless mobile and desktop usage."
     ],
   },
- 
 ];
 
 const testimonials = [
-  
   {
     testimonial:
-
       "After Avanish optimized our website, our traffic increased by 50%. We can't thank them enough!",
     name: "Chandrabhan Chauhan",
     designation: "CEO",
@@ -231,178 +265,98 @@ const testimonials = [
 ];
 
 const projects = [
- {
-  name: "🌱 KrishiMitram – Digital Krishi Officer",
-  description:
-    "A unified agricultural ecosystem enabling farmers, buyers, store owners, and agri-officers to manage all farming activities from a single digital platform. It solves major farmer challenges like crop selection, disease detection, marketplace access, and scheme discovery through AI-driven intelligence.",
-  tags: [
-    { name: "Next.js", color: "blue-text-gradient" },
-    { name: "Node.js", color: "green-text-gradient" },
-    { name: "MongoDB", color: "pink-text-gradient" },
-    { name: "Supabase", color: "blue-text-gradient" },
-    { name: "AWS", color: "green-text-gradient" },
-    { name: "LLMs / RAG", color: "pink-text-gradient" },
-    { name: "CNN Models", color: "blue-text-gradient" }
-  ],
-  image: krishimitram, // add your image import
-  source_code_link: "https://github.com/itsmeavanish/KrishiMitram", // if private, add deployed link
-
-  highlights: [
-    "✔ Built as a one-stop digital solution to help farmers avoid struggling across multiple systems.",
-    "✔ 4 Interfaces: Farmer App, Buyer App, Store Owner App, Agri Officer Dashboard.",
-    "✔ Personalized farmer dashboards – weather, crop status, activities, alerts, AI suggestions.",
-    "✔ Marketplace – buy/sell crops, rent/borrow equipment, track orders, connect directly with buyers.",
-    "✔ Community Hub – farmers, buyers, and store owners share information, knowledge, and updates.",
-    "✔ Tutorials & learning material for modern agricultural practices.",
-    "✔ AI Advisory System: RAG chatbot (multi-language), crop recommendation engine, and CNN-based disease detection.",
-    "✔ Disease detection deployed on AWS (S3 + EC2) for high compute; excluded from live UI due to cost.",
-    "✔ Storage handled using AWS S3, Supabase buckets & HuggingFace spaces.",
-    "✔ Innovative Clap-Based Theme Switch – toggle light/dark mode using a single clap.",
-    "✔ Future-ready idea: Voice-based navigation (e.g., 'Go to Dashboard' → auto navigation).",
-    "✔ Built in collaboration with a 6-member team: Atishay Kumar Pandey, Akash Gupta, Aditya Pratap Singh, Saumya Srivastava, Vaishnavi Tripathi."
-  ]
-},
-
   {
-    name: "🧠 AI Travel Advisor-WorldWise",
+    name: "🌱 KrishiMitram – Digital Krishi Officer",
     description:
-      "An AI-powered travel recommendation app that provides personalized itineraries and destination suggestions. By leveraging generative AI, the system can interact with users conversationally and generate travel plans based on preferences like budget, location, and travel style.",
+      "A Next.js and Supabase live production platform that digitizes buyer-farmer transactions end-to-end. Features a CNN crop disease detector deployed on AWS EC2 that runs sub-second inference for instant photo diagnosis, and a multilingual RAG advisory system powered by LangChain and vector embeddings to deliver context-aware farming guidance in native languages.",
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "OpenAI API/Gemini API",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Tailwind CSS",
-        color: "pink-text-gradient",
-      },
+      { name: "Next.js", color: "blue-text-gradient" },
+      { name: "Supabase", color: "green-text-gradient" },
+      { name: "LangChain", color: "pink-text-gradient" },
+      { name: "AWS EC2", color: "blue-text-gradient" },
+      { name: "CNN Model", color: "green-text-gradient" },
+      { name: "Vector Database", color: "pink-text-gradient" }
     ],
-    image: jobit,
-    source_code_link: "https://github.com/itsmeavanish/WorldWise",
+    image: krishimitram,
+    source_code_link: "https://github.com/itsmeavanish/KrishiMitram",
   },
-  
+  {
+    name: "🤖 Autonomous Recruitment Agent",
+    description:
+      "An AI-powered automation agent that scrapes job listings, parses 25+ unique attributes using a Gemini LLM to cut manual job search effort by 85%, and automatically generates tailored, ATS-aligned resumes. Features bidirectional Google Sheets integration to synchronize the application state and audit trail in real time.",
+    tags: [
+      { name: "n8n", color: "blue-text-gradient" },
+      { name: "Gemini AI", color: "green-text-gradient" },
+      { name: "Python", color: "pink-text-gradient" },
+      { name: "Google Sheets API", color: "blue-text-gradient" },
+      { name: "LLM / RAG", color: "green-text-gradient" }
+    ],
+    image: tripguide,
+    source_code_link: "https://github.com/itsmeavanish",
+  },
   {
     name: "🚀 Developer Portfolio & Community - Develevate",
     description:
-      "An all-in-one developer platform enabling users to showcase their portfolios, GitHub stats, LeetCode streaks, and coding achievements. Includes features like automated job applications, recruiter email outreach, and friend-based networking. Developers can upload project links, receive contribution suggestions, and interact within a dev-centric ecosystem tailored for career growth.",
+      "An all-in-one developer platform enabling users to showcase their portfolios, GitHub stats, LeetCode streaks, and coding achievements. Includes features like automated job applications, recruiter email outreach, and friend-based networking.",
     tags: [
-      {
-        name: "MERN Stack",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Firebase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "REST API",
-        color: "pink-text-gradient",
-      }
+      { name: "MERN Stack", color: "blue-text-gradient" },
+      { name: "Firebase", color: "green-text-gradient" },
+      { name: "REST API", color: "pink-text-gradient" }
     ],
-    image: Develevate, 
+    image: Develevate,
     source_code_link: "https://github.com/itsmeavanish/DevPortFolio",
+  },
+  {
+    name: "🏨 Gemini Chatbot-Neo",
+    description:
+      "Built a modern, responsive chat interface with Next.js (v14+), TypeScript, Shadcn UI, and Tailwind CSS, enabling real-time streaming responses with typing indicators. Enhanced visual appeal with interactive 3D particle effects powered by React Three Fiber and Three.js. Connected with the Google Gemini API to achieve a 40% reduction in response time.",
+    tags: [
+      { name: "Next.js", color: "blue-text-gradient" },
+      { name: "Gemini API", color: "green-text-gradient" },
+      { name: "Three.js", color: "pink-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" }
+    ],
+    image: NeoParticle,
+    source_code_link: "https://github.com/itsmeavanish/Gemini-AI-ChatBot",
   },
   {
     name: "🏫 Campus Collaboration Hub - Campus Sync",
     description:
-      "A centralized communication and collaboration platform for college clubs and students. Facilitates the creation of public/private rooms, resource sharing, Q&A threads, and real-time sessions like DSA meets. Clubs can manage announcements, share updates, and interact with members while students get personalized feeds and contribute to community discussions.",
+      "A centralized communication and collaboration platform for college clubs and students. Facilitates the creation of public/private rooms, resource sharing, Q&A threads, and real-time DSA meeting sessions using Socket.io.",
     tags: [
-      {
-        name: "React",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Node.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Socket.io",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "green-text-gradient",
-      }
+      { name: "React", color: "blue-text-gradient" },
+      { name: "Node.js", color: "green-text-gradient" },
+      { name: "Socket.io", color: "pink-text-gradient" },
+      { name: "MongoDB", color: "blue-text-gradient" }
     ],
     image: CampusSync,
     source_code_link: "https://github.com/itsmeavanish/CampusSync",
   },
   {
-  name: "✨ Neo 3D Particle Animation",
-  description:
-    "A visually immersive 3D particle background built with React Three Fibre and Drei, integrated into a Next.js environment. Designed to enhance modern web interfaces with smooth, interactive animations that respond to user movement and create an engaging visual layer. Perfect for futuristic dashboards and AI-based applications like chatbots or landing pages.",
-  tags: [
-    {
-      name: "React Three Fibre",
-      color: "blue-text-gradient",
-    },
-    {
-      name: "Three.js",
-      color: "green-text-gradient",
-    },
-    {
-      name: "Drei",
-      color: "pink-text-gradient",
-    },
-    {
-      name: "Next.js",
-      color: "blue-text-gradient",
-    },
-  ],
-  image: NeoParticle, 
-  source_code_link: "https://github.com/itsmeavanish/Neo-3D-Particles",
-},
- {
+    name: "🧠 AI Travel Advisor-WorldWise",
+    description:
+      "An AI-powered travel recommendation app that provides personalized itineraries and destination suggestions. By leveraging generative AI, the system interacts with users conversationally and generates travel plans based on budgets, locations, and styles.",
+    tags: [
+      { name: "React", color: "blue-text-gradient" },
+      { name: "OpenAI / Gemini", color: "green-text-gradient" },
+      { name: "Tailwind CSS", color: "pink-text-gradient" }
+    ],
+    image: jobit,
+    source_code_link: "https://github.com/itsmeavanish/WorldWise",
+  },
+  {
     name: "📁 Media Uploader-InCloud",
     description:
-      "A responsive web app built to seamlessly handle file uploads with real-time previews and cloud storage integration. Users can upload images, videos, or documents with drag-and-drop functionality. The system ensures optimized file handling, supports multiple formats, and features a clean UI for efficient user interaction",
+      "A responsive web app built to seamlessly handle file uploads with real-time previews and cloud storage integration. Users can upload images, videos, or documents with drag-and-drop functionality and optimized file handling.",
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-      {
-        name:" Cloud Storage",
-        color: "blue-text-gradient",
-      }
+      { name: "React", color: "blue-text-gradient" },
+      { name: "MongoDB", color: "green-text-gradient" },
+      { name: "Tailwind CSS", color: "pink-text-gradient" },
+      { name: "Cloud Storage", color: "blue-text-gradient" }
     ],
     image: carrent,
     source_code_link: "https://github.com/itsmeavanish/InCloud",
   },
-  {
-    name: "🏨 Gemini Chatbot-Neo",
-    description:
-      " Built a modern, responsive chat interface with Next.js (v14+),TypeScript, Shadcn UI, and Tailwind CSS, enabling real-time streaming responses with typing indicators and seamless user interaction. Enhanced visual appeal with interactive 3D particle effects powered by React 3 Fibre/Three.js for visually immersive interface.  Built efficient API routes to connect with the Google Gemini API, managing loading states, and robust error handling achieving reduced response time by almost 40%.",
-    tags: [
-      {
-        name: "Nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Firebase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Tailwind CSS",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: tripguide,
-    source_code_link: "https://github.com/itsmeavanish/Gemini-AI-ChatBot",
-  },
-
 ];
 
 export { services, technologies, experiences, testimonials, projects };
