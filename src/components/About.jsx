@@ -32,9 +32,9 @@ const ServiceCard = ({ index, title, icon }) => (
 
 const About = () => {
   const quickStats = [
-    "10+ production-ready builds",
-    "MERN + 3D interactive interfaces",
-    "Performance-first frontend architecture",
+    "1000+ daily events",
+    "PostgreSQL RAG memory",
+    "Autonomous agent pipelines",
   ];
 
   return (
@@ -71,8 +71,11 @@ const About = () => {
           
           <div>
             <span className="text-[12px] font-mono tracking-widest text-indigo-400 uppercase font-semibold">About Me</span>
-            <p className="mt-4 text-slate-300 text-[16px] sm:text-[17px] leading-[30px] max-w-2xl">
-              I design and build immersive, high-performance web experiences with React, Node.js, and modern 3D tooling. My focus is combining visual storytelling with clean architecture so products feel premium, load fast, and scale reliably.
+            <p className="mt-4 text-slate-300 text-[15px] sm:text-[16px] leading-[28px] max-w-2xl">
+              <strong className="text-white text-[17px] block mb-2 font-semibold font-sans">
+                Most engineers build tools. I build systems that make other tools unnecessary.
+              </strong>
+              I'm an AI and Backend Engineer who specializes in turning complex, manual workflows into autonomous execution pipelines—the kind that run without babysitting, scale without breaking, and make you wonder how the team managed before them. Operating at the intersection of LLM infrastructure and backend systems, I build production-grade event streaming, PostgreSQL-backed RAG memory, and multi-agent workflows (n8n/LangChain) that remain highly reliable at scale.
             </p>
           </div>
 
@@ -89,7 +92,7 @@ const About = () => {
             </div>
 
             <motion.a
-              href="https://drive.google.com/file/d/1KXjAc_Y50maz5WpdnbEp0_reEmPyiT7k/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1DmS24MHu59bULDI8eH9-Hmv8ApShZ14a/view?usp=drivesdk"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ y: -3, boxShadow: "0 10px 25px rgba(99,102,241,0.25)" }}

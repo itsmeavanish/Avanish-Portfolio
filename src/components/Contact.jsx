@@ -73,10 +73,11 @@ const Contact = () => {
   const [showFallbackModal, setShowFallbackModal] = useState(false);
   const [sendSuccess, setSendSuccess] = useState(false);
 
-  // EmailJS config
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  // EmailJS config (with direct fallbacks for static deployments like GitHub Pages)
+  // Hardcoded fallbacks for static deployment (GitHub Pages) — EmailJS public keys are safe for frontend
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_ttbsvna";
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_rttvn37";
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "PMtHdWYt4_QfxWeoB";
 
   const isValidEmail = (val) => /.+@.+\..+/.test(val);
 
@@ -166,27 +167,14 @@ const Contact = () => {
                   📬
                 </div>
                 <h3 className="text-white text-[22px] font-bold tracking-tight">
-                  Setup EmailJS
+                  Message Delivery
                 </h3>
                 <p className="text-[#8892b0] text-[14px] leading-relaxed mt-3">
-                  Configure your inbox delivery by adding these keys to your{" "}
-                  <code className="text-[#915EFF] bg-[#915EFF]/10 px-1.5 py-0.5 rounded text-[12px]">.env</code> file:
+                  There was an issue sending your message directly. You can use your email client instead — your message has been pre-filled!
                 </p>
 
-                <div className="mt-5 bg-[#050816] rounded-xl border border-white/[0.04] p-4 text-left font-mono text-[12px] text-[#8892b0] space-y-1.5 select-all">
-                  <div>
-                    <span className="text-[#915EFF]">VITE_EMAILJS_SERVICE_ID</span>=...
-                  </div>
-                  <div>
-                    <span className="text-[#915EFF]">VITE_EMAILJS_TEMPLATE_ID</span>=...
-                  </div>
-                  <div>
-                    <span className="text-[#915EFF]">VITE_EMAILJS_PUBLIC_KEY</span>=...
-                  </div>
-                </div>
-
                 <p className="text-[#8892b0] text-[13px] leading-relaxed mt-5 mb-6">
-                  Meanwhile, your message is pre-filled — send it instantly via your email client!
+                  Click below to send your message instantly via your default email app.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -215,7 +203,7 @@ const Contact = () => {
       </AnimatePresence>
 
       {/* ─── Main Content Grid ─── */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center px-4 sm:px-12 md:px-20 lg:px-24">
         {/* ─── Left Pane: CTA + Info ─── */}
         <motion.div
           variants={slideIn("left", "tween", 0.1, 0.7)}

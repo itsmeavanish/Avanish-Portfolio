@@ -36,6 +36,7 @@ import {
   CampusSync,
   NeoParticle,
   krishimitram,
+  neoDevpilot,
   ChandrabhanPhoto,
   AshishPhoto,
   AnuragPhoto
@@ -152,6 +153,30 @@ const technologies = [
     name: "git",
     icon: git,
   },
+  {
+    name: "LangGraph",
+    icon: null,
+  },
+  {
+    name: "RAG Pipelines",
+    icon: null,
+  },
+  {
+    name: "LLMs",
+    icon: null,
+  },
+  {
+    name: "Agentic AI",
+    icon: null,
+  },
+  {
+    name: "WebSockets",
+    icon: null,
+  },
+  {
+    name: "Tailwind CSS",
+    icon: tailwind,
+  },
 ];
 
 const experiences = [
@@ -171,6 +196,21 @@ const experiences = [
       "Established a secure WebSocket-based mobile companion app to trigger hotfixes and code deployments directly from a phone, saving 30+ minutes per incident.",
       "Integrated specialized AI code assistants with the VS Code Extension API to automate file edits, code writes, and remote deployment commands.",
       "Configured ngrok and custom WebSocket channels to enable secure, zero-setup remote access over any network without requiring a VPN or static IP."
+    ],
+  },
+  {
+    title: "Software Developer Intern",
+    company_name: "Winkget Express",
+    icon: "",
+    iconBg: "#1F2937",
+    titleColor: "#c4b5fd",
+    companyColor: "#22c55e",
+    dateColor: "#86efac",
+    date: "Jan 2025 - March 2025",
+    points: [
+      "Contributed to frontend and backend development of Winkget's core product delivery and service platforms.",
+      "Collaborated with senior engineers to implement new API endpoints and debug complex database issues.",
+      "Strengthened problem-solving capabilities by participating in regular sprints, code reviews, and deployment pipelines."
     ],
   },
   {
@@ -206,21 +246,6 @@ const experiences = [
     ],
   },
   {
-    title: "Software Developer Intern",
-    company_name: "Winkget Express",
-    icon: "",
-    iconBg: "#1F2937",
-    titleColor: "#c4b5fd",
-    companyColor: "#22c55e",
-    dateColor: "#86efac",
-    date: "Jan 2025 - March 2025",
-    points: [
-      "Contributed to frontend and backend development of Winkget's core product delivery and service platforms.",
-      "Collaborated with senior engineers to implement new API endpoints and debug complex database issues.",
-      "Strengthened problem-solving capabilities by participating in regular sprints, code reviews, and deployment pipelines."
-    ],
-  },
-  {
     title: "Team Lead & Full-Stack Developer",
     company_name: "Smart India Hackathon (SIH)",
     icon: SIH,
@@ -240,7 +265,7 @@ const experiences = [
 const testimonials = [
   {
     testimonial:
-      "After Avanish optimized our website, our traffic increased by 50%. We can't thank them enough!",
+      "Avanish contributed significantly to our core product delivery platforms during his internship, implementing robust API endpoints, resolving complex database issues, and demonstrating exceptional problem-solving skills in regular sprints.",
     name: "Chandrabhan Chauhan",
     designation: "CEO",
     company: "Winkget Express pvt ltd",
@@ -248,7 +273,7 @@ const testimonials = [
   },
   {
     testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Avanish proved me wrong.",
+      "Avanish built our real-time event-driven AI orchestration pipelines handling 1000+ daily events and integrated n8n and VS Code extensions. His deep backend instincts and focus on scale kept our systems highly reliable.",
     name: "Ashish Pratap Singh",
     designation: "Founder",
     company: "Prossima Technologies",
@@ -265,6 +290,19 @@ const testimonials = [
 ];
 
 const projects = [
+  {
+    name: "🤖 Neo Devpilot – Autonomous AI Engineer",
+    description:
+      "An advanced, self-correcting agentic coding assistant that executes shell commands, runs test suites, refactors code, and updates files directly. Features interactive human-in-the-loop developer verification and real-time execution streaming over WebSockets.",
+    tags: [
+      { name: "LangGraph", color: "blue-text-gradient" },
+      { name: "Claude 3.5", color: "green-text-gradient" },
+      { name: "WebSockets", color: "pink-text-gradient" },
+      { name: "Node.js", color: "blue-text-gradient" }
+    ],
+    image: neoDevpilot,
+    source_code_link: "https://github.com/itsmeavanish/Neo--DevPilot-Agent",
+  },
   {
     name: "🌱 KrishiMitram – Digital Krishi Officer",
     description:

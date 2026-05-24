@@ -1,57 +1,144 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 
-import { BallCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../constants";
-import { staggerItem } from "../utils/motion";
+import { staggerItem, fadeIn, wordRevealContainer, wordRevealChild } from "../utils/motion";
+import { styles } from "../styles";
 
-// Beautiful CSS-shaded 3D-like sphere fallback for non-hovered state
-const StaticBall = ({ icon, name }) => (
-  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#fff8eb] via-[#dfd9ff] to-[#b8a3e6] shadow-[inset_-6px_-6px_15px_rgba(0,0,0,0.15),6px_6px_15px_rgba(0,0,0,0.25)] flex items-center justify-center relative hover:scale-105 transition-all duration-300 border border-white/[0.04]">
-    {/* Inner shadow/specular highlight circle for 3D depth */}
-    <div className="absolute top-2.5 left-4.5 w-6 h-3 rounded-full bg-white/25 blur-[0.5px] rotate-[-15deg] pointer-events-none" />
-    {/* Logo decal, slightly rotated to match the 3D Ball look */}
-    <img
-      src={icon}
-      alt={name}
-      className="w-10 h-10 sm:w-12 sm:h-12 object-contain select-none opacity-80 rotate-[-12deg]"
-      loading="lazy"
-    />
-  </div>
-);
-
-const TechCard = ({ technology }) => {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <motion.div
-      variants={staggerItem}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="flex flex-col items-center justify-center gap-3 cursor-pointer group w-24 sm:w-28"
-    >
-      <div className="w-24 h-24 sm:w-28 sm:h-28 relative flex items-center justify-center">
-        {hovered ? (
-          <BallCanvas icon={technology.icon} />
-        ) : (
-          <StaticBall icon={technology.icon} name={technology.name} />
-        )}
-      </div>
-
-      <span className="text-[12px] sm:text-[13px] font-medium tracking-wide text-slate-400 group-hover:text-indigo-300 font-mono transition-colors duration-300 text-center select-none truncate max-w-full">
-        {technology.name}
-      </span>
-    </motion.div>
-  );
-};
+const categories = [
+  {
+    title: "AI & LLM Orchestration",
+    skills: ["LangChain", "LangGraph", "RAG Pipelines", "LLMs", "n8n", "Agentic AI"],
+    color: "indigo"
+  },
+  {
+    title: "Backend & Systems",
+    skills: ["Node JS", "PostgreSQL", "MongoDB", "Redis", "Apache Kafka", "AWS", "Docker", "WebSockets"],
+    color: "emerald"
+  },
+  {
+    title: "Programming Languages",
+    skills: ["Python", "JavaScript", "TypeScript", "Java"],
+    color: "blue"
+  },
+  {
+    title: "Frontend & UI",
+    skills: ["React JS", "Next.js", "Three JS", "Tailwind CSS", "git"],
+    color: "amber"
+  }
+];
 
 const Tech = () => {
+  const getSkillData = (name) => {
+    const tech = technologies.find((t) => t.name.toLowerCase() === name.toLowerCase());
+    if (tech) return tech;
+    return { name, icon: null };
+  };
+
+  const getGlowClass = (color) => {
+    switch (color) {
+      case "indigo": return "hover:border-indigo-500/30 hover:shadow-[0_20px_40px_-15px_rgba(99,102,241,0.15)]";
+      case "blue": return "hover:border-blue-500/30 hover:shadow-[0_20px_40px_-15px_rgba(59,130,246,0.15)]";
+      case "emerald": return "hover:border-emerald-500/30 hover:shadow-[0_20px_40px_-15px_rgba(16,185,129,0.15)]";
+      case "amber": return "hover:border-amber-500/30 hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.15)]";
+      default: return "hover:border-white/20";
+    }
+  };
+
+  const getBadgeClass = (color) => {
+    switch (color) {
+      case "indigo": return "hover:border-indigo-500/40 hover:bg-indigo-500/[0.04] hover:text-indigo-200";
+      case "blue": return "hover:border-blue-500/40 hover:bg-blue-500/[0.04] hover:text-blue-200";
+      case "emerald": return "hover:border-emerald-500/40 hover:bg-emerald-500/[0.04] hover:text-emerald-200";
+      case "amber": return "hover:border-amber-500/40 hover:bg-amber-500/[0.04] hover:text-amber-200";
+      default: return "hover:border-white/20 hover:bg-white/5";
+    }
+  };
+
   return (
-    <div className="flex flex-row flex-wrap justify-center gap-x-12 gap-y-16 py-10 max-w-5xl mx-auto">
-      {technologies.map((technology) => (
-        <TechCard key={technology.name} technology={technology} />
-      ))}
+    <div className="py-10 max-w-6xl mx-auto">
+      <div>
+        <motion.p
+          variants={fadeIn("", "", 0, 0.4)}
+          className={styles.sectionSubText}
+        >
+          My Technical Arsenal
+        </motion.p>
+        <motion.h2
+          variants={wordRevealContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className={`${styles.sectionHeadText} mt-1 mb-10`}
+        >
+          {"Skills.".split(" ").map((word, i) => (
+            <motion.span key={i} variants={wordRevealChild} className="inline-block mr-[0.3em]">
+              {word}
+            </motion.span>
+          ))}
+        </motion.h2>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {categories.map((cat) => (
+          <motion.div
+            key={cat.title}
+            variants={staggerItem}
+            className={`group relative rounded-3xl p-6 sm:p-8 bg-[#0d0a1f]/60 border border-white/[0.06] backdrop-blur-md transition-all duration-500 ${getGlowClass(cat.color)}`}
+          >
+            {/* Ambient Background Glow Orb */}
+            <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full blur-[60px] pointer-events-none opacity-[0.02] group-hover:opacity-[0.06] transition-opacity duration-500 ${
+              cat.color === "indigo" ? "bg-indigo-500" :
+              cat.color === "blue" ? "bg-blue-500" :
+              cat.color === "emerald" ? "bg-emerald-500" : "bg-amber-500"
+            }`} />
+
+            <h3 className="text-white text-[16px] sm:text-[18px] font-bold tracking-tight mb-6 flex items-center gap-2 select-none">
+              <span className={`w-2.5 h-2.5 rounded-full ${
+                cat.color === "indigo" ? "bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.6)]" :
+                cat.color === "blue" ? "bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.6)]" :
+                cat.color === "emerald" ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)]" : 
+                "bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.6)]"
+              }`} />
+              {cat.title}
+            </h3>
+
+            <div className="flex flex-wrap gap-3">
+              {cat.skills.map((skillName) => {
+                const skill = getSkillData(skillName);
+                if (!skill) return null;
+
+                return (
+                  <motion.div
+                    key={skill.name}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-white/[0.05] bg-white/[0.02] text-slate-300 text-[13px] sm:text-[14px] font-medium transition-all duration-300 ${getBadgeClass(cat.color)}`}
+                  >
+                    {skill.icon ? (
+                      <img
+                        src={skill.icon}
+                        alt={skill.name}
+                        className="w-5 h-5 object-contain select-none"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${
+                        cat.color === "indigo" ? "bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.6)]" :
+                        cat.color === "emerald" ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" :
+                        cat.color === "blue" ? "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.6)]" : 
+                        "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"
+                      }`} />
+                    )}
+                    <span className="select-none">{skill.name}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 };

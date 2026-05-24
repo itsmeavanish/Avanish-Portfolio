@@ -86,8 +86,8 @@ const Hero = () => {
               transition={{ delay: 0.7, duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
               className={`${styles.heroSubText} mt-4 text-slate-300 max-w-lg leading-relaxed`}
             >
-              I develop 3D visuals, user <br className="sm:block hidden" />
-              interfaces and web applications.
+              I am an AI & Backend Engineer building <br className="sm:block hidden" />
+              autonomous systems and scalable infrastructure.
             </motion.p>
 
             {/* Social Buttons */}
@@ -126,9 +126,13 @@ const Hero = () => {
           variants={neoReveal}
           initial="hidden"
           animate="show"
-          className="flex-1 w-full h-[320px] sm:h-[420px] md:h-[560px] z-10 flex justify-center items-center"
+          className="flex-1 w-full h-[400px] sm:h-[450px] md:h-[560px] z-10 flex justify-center items-center relative overflow-visible"
         >
-          <Neo color={neoColor} />
+          <div className="absolute w-[140%] h-[140%] flex justify-center items-center pointer-events-none">
+            <div className="w-full h-full pointer-events-auto">
+              <Neo color={neoColor} />
+            </div>
+          </div>
         </motion.div>
       </div>
 
