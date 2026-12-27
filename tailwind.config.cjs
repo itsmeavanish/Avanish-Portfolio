@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx}"],
+  // The portfolio design (src/styles) ships its own complete reset; Tailwind's preflight
+  // would override it and change the rendering. Utilities and theme are unaffected.
+  corePlugins: {
+    preflight: false,
+  },
   mode: "jit",
   theme: {
     extend: {
