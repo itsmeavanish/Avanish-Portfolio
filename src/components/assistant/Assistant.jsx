@@ -1,6 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useReducer, useRef } from "react";
 import { flushSync } from "react-dom";
 import * as conversation from "../../lib/conversation.js";
+import { canSendEmail, sendConversationRequest } from "../../lib/email.js";
 import { isFuture } from "../../lib/knowledge.js";
 import * as voice from "../../lib/voice.js";
 
@@ -59,6 +60,7 @@ const initialState = {
   note: DEFAULT_NOTE,
   model: { hidden: true, disabled: false, text: "Enable on-device AI", title: "" },
   meetingStatus: "",
+  meetingSending: false,
   copyFallback: "",
   listeningId: null
 };
@@ -142,10 +144,12 @@ function reducer(state, action) {
         mode: "Professional profile guide",
         note: MODEL_UNAVAILABLE_NOTE
       };
+    case "MEETING_SENDING":
+      return { ...state, meetingSending: true, meetingStatus: "", copyFallback: "" };
     case "MEETING_STATUS":
-      return { ...state, meetingStatus: action.text, copyFallback: "" };
+      return { ...state, meetingSending: false, meetingStatus: action.text, copyFallback: "" };
     case "COPY_FALLBACK":
-      return { ...state, meetingStatus: "", copyFallback: action.text };
+      return { ...state, meetingSending: false, meetingStatus: "", copyFallback: action.text };
     case "LISTEN":
       return { ...state, listeningId: action.id };
     default:
@@ -411,13 +415,32 @@ const Assistant = forwardRef(function Assistant({ isResume = false, tour }, ref)
     );
   };
 
-  const submitMeeting = (event) => {
+  const submitMeeting = async (event) => {
     event.preventDefault();
     const body = requestText();
-    if (!body) return;
+    if (!body || state.meetingSending) return;
+    if (canSendEmail) {
+      dispatch({ type: "MEETING_SENDING" });
+      const sent = await sendConversationRequest({
+        name: field("name").value.trim(),
+        email: field("email").value.trim(),
+        message: body
+      });
+      if (sent) {
+        meetingForm.current.reset();
+        dispatch({ type: "MEETING_STATUS", text: "Request sent. Avanish will confirm availability by email." });
+        return;
+      }
+    }
+    // Direct delivery is unavailable or failed: hand over a prepared email instead.
     location.href =
       "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Portfolio — conversation request") + "&body=" + encodeURIComponent(body);
-    dispatch({ type: "MEETING_STATUS", text: "Email draft requested. Send it from your email application to complete the request." });
+    dispatch({
+      type: "MEETING_STATUS",
+      text: canSendEmail
+        ? "The request could not be sent automatically. An email draft was opened instead; send it from your email application to complete the request."
+        : "Email draft requested. Send it from your email application to complete the request."
+    });
   };
 
   const copyRequest = async () => {
@@ -684,7 +707,7 @@ const Assistant = forwardRef(function Assistant({ isResume = false, tour }, ref)
             ×
           </button>
         </div>
-        <p className="meeting-intro">Propose a time and send Avanish a prepared email. He will confirm availability directly.</p>
+        <p className="meeting-intro">Propose a time and Avanish will receive your request by email. He will confirm availability directly.</p>
         <form id="meeting-form" ref={meetingForm} onSubmit={submitMeeting}>
           <div className="form-grid">
             <label>
@@ -746,16 +769,16 @@ const Assistant = forwardRef(function Assistant({ isResume = false, tour }, ref)
             )}
           </p>
           <div className="form-actions">
-            <button className="button primary" type="submit">
-              Open email draft
+            <button className="button primary" type="submit" disabled={state.meetingSending}>
+              {state.meetingSending ? "Sending…" : "Send request"}
             </button>
             <button className="button secondary" type="button" id="copy-request" onClick={copyRequest}>
               Copy request
             </button>
           </div>
           <p className="meeting-note">
-            No booking is confirmed. Microphone access and transcription depend on your browser; the site does not store your
-            audio or form details.
+            No booking is confirmed. Microphone access and transcription depend on your browser. Your details are used only to
+            email this request and are not stored on the site.
           </p>
         </form>
       </dialog>
