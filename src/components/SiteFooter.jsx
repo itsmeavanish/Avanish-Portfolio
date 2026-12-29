@@ -7,9 +7,6 @@ export function HomeFooter() {
         <span>
           {"© 2026 Avanish Upadhyay"}
         </span>
-        <span>
-          {"Portfolio · private preview"}
-        </span>
         <a href="#home">
           {"Back to top"}
         </a>
